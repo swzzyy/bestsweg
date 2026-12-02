@@ -107,6 +107,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 .faq p{margin:10px 0 0;color:var(--muted)}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .rodape{line-height:1.7}
+.rodape a{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -135,7 +136,8 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
   <strong>sweg</strong><br>
   Matheus Roberto · CPF 593.193.968-76<br>
   E-mail: swzyshop@gmail.com · WhatsApp: (21) 99787-8729<br>
-  Atendimento de segunda a sábado, das 9h às 18h
+  Atendimento de segunda a sábado, das 9h às 18h<br>
+  Instagram: <a href="https://www.instagram.com/besttsweg/" target="_blank" rel="noopener noreferrer">@besttsweg</a>
 </footer>
 
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener noreferrer">Fale no WhatsApp</a>
@@ -160,7 +162,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 var WHATSAPP = "5521997878729"; // número da loja com DDI + DDD
 var PRODUTOS = [
   {
-    id:1, nome:"Moletom Canguru Adulto – Liso", preco:120, tipo:"hoodie",
+    id:1, nome:"Moletom Canguru Adulto – Liso", preco:139.9, tipo:"hoodie",
     resumo:"Felpado macio, 75% algodão e 25% poliéster.",
     cores:[{n:"Branco",c:"#FFFFFF"},{n:"Preto",c:"#26232F"}],
     tam:["P","M","G","GG"],
@@ -171,7 +173,7 @@ var PRODUTOS = [
     cuidados:["Lave preferencialmente do avesso","Use água fria e sabão neutro","Não use alvejantes nem deixe de molho","Seque à sombra e evite secadora","Se precisar passar, passe do avesso em temperatura baixa","Guarde dobrada ou pendurada em local seco"]
   },
   {
-    id:2, nome:"Camiseta Oversized – Lisa", preco:69.9, tipo:"tee",
+    id:2, nome:"Camiseta Oversized – Lisa", preco:79.9, tipo:"tee",
     resumo:"100% algodão fio 30.1, modelagem oversized.",
     cores:[{n:"Branco",c:"#FFFFFF"},{n:"Preto",c:"#26232F"},{n:"Bege",c:"#E3D2B3"}],
     tam:["P","M","G","GG"],
@@ -189,6 +191,27 @@ var PRODUTOS = [
     beneficios:["Tecido Dryfit, 100% poliéster","Leve, com alta respirabilidade","Secagem rápida e auxílio na evaporação do suor","Gola redonda, modelagem confortável e versátil","Ideal para atividades físicas e uso diário"],
     colunas:["Tam.","Largura (cm)","Comprimento (cm)"],
     medidas:[["P","49","67"],["M","52","71"],["G","55","73"],["GG","57","75"]]
+  },
+  {
+    id:4, nome:"Camiseta Básica Plus Size – Lisa", preco:69.9, tipo:"tee",
+    resumo:"100% algodão 30.1 penteado, modelagem plus size.",
+    cores:[{n:"Preto",c:"#26232F"},{n:"Branco",c:"#FFFFFF"},{n:"Marinho",c:"#1B2A4A"},{n:"Rosa Bebê",c:"#F8C8DC"},{n:"Off White",c:"#F1EDE2"},{n:"Bege",c:"#E3D2B3"},{n:"Cinza Mescla",c:"#B7B5BC"},{n:"Bordô",c:"#6D1F2F"}],
+    tam:["G1","G2","G3"],
+    descricao:"Camiseta básica com modelagem plus size, que dá mais espaço e liberdade de movimento. Gola redonda, manga curta e visual clássico que combina com diferentes looks.",
+    beneficios:["100% algodão, fio 30.1 penteado","Gramatura de 160 g","Toque macio e boa respirabilidade","Gola redonda com reforço ombro a ombro","Modelagem plus size, com caimento confortável","Ideal para uso diário"],
+    colunas:["Tam.","Largura (cm)","Comprimento (cm)"],
+    medidas:[["G1","60","80"],["G2","62","82"],["G3","64","84"]]
+  },
+  {
+    id:5, nome:"Camiseta Básica – Lisa", preco:59.9, tipo:"tee", forma:"basica",
+    resumo:"100% algodão 30.1 penteado, gola redonda.",
+    cores:[{n:"Preto",c:"#26232F"},{n:"Branco",c:"#FFFFFF"},{n:"Off White",c:"#F1EDE2"},{n:"Bege",c:"#E3D2B3"},{n:"Cinza",c:"#9A98A3"},{n:"Marrom",c:"#6B4A36"},{n:"Azul Marinho",c:"#1B2A4A"},{n:"Azul Royal",c:"#2447D6"},{n:"Azul Bebê",c:"#BFD9F2"},{n:"Rosa Bebê",c:"#F8C8DC"},{n:"Vermelho",c:"#D32F2F"},{n:"Bordô",c:"#6D1F2F"},{n:"Verde",c:"#2E8B57"},{n:"Verde Bandeira",c:"#009C3B"},{n:"Verde Militar",c:"#4B5320"}],
+    tam:["P","M","G","GG"],
+    descricao:"Camiseta básica e versátil, de caimento confortável e visual atemporal. Gola redonda, manga curta e fácil de combinar com diferentes looks.",
+    beneficios:["100% algodão, fio 30.1 penteado","Gramatura de 160 g","Toque macio e caimento confortável","Gola redonda com reforço ombro a ombro","Modelo básico, ideal para uso diário"],
+    colunas:["Tam.","Largura (cm)","Comprimento (cm)"],
+    medidas:[["P","49","67"],["M","52","71"],["G","55","73"],["GG","57","75"]],
+    cuidados:["Separe peças claras e escuras antes da lavagem","Consulte a etiqueta da peça antes de lavar, secar e passar"]
   }
 ];
 // ============================
@@ -222,6 +245,20 @@ function desenho(p, cor){
     d += '<path d="M84 53Q100 66 116 53Q100 60 84 53Z" fill="#000" fill-opacity=".3"/>';
     d += '<path d="M58 200L142 200M64 62L58 100M136 62L142 100" fill="none" stroke="' + ink + '" stroke-opacity=".2" stroke-width="1.2"/>';
     d += '<path d="' + B + '" ' + shade + '/>';
+  } else if(p.forma === "basica"){
+    var K = "M54 62L80 52Q100 68 120 52L146 62L176 94L158 118L146 104L146 210L54 210L54 104L42 118L24 94Z";
+    d += '<path d="' + K + '" fill="' + c + '"' + st + '/>';
+    d += '<path d="M80 52Q100 74 120 52" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>';
+    d += '<path d="M83 53Q100 70 117 53Q100 60 83 53Z" fill="#000" fill-opacity=".3"/>';
+    d += '<path d="M54 202L146 202M54 104L54 62M146 104L146 62" fill="none" stroke="' + ink + '" stroke-opacity=".2" stroke-width="1.2"/>';
+    d += '<path d="' + K + '" ' + shade + '/>';
+  } else if(/Plus/.test(p.nome)){
+    var P = "M44 62L80 52Q100 68 120 52L156 62L184 96L166 120L152 106L152 212L48 212L48 106L34 120L16 96Z";
+    d += '<path d="' + P + '" fill="' + c + '"' + st + '/>';
+    d += '<path d="M80 52Q100 74 120 52" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>';
+    d += '<path d="M83 53Q100 70 117 53Q100 60 83 53Z" fill="#000" fill-opacity=".3"/>';
+    d += '<path d="M48 204L152 204M48 106L44 62M152 106L156 62" fill="none" stroke="' + ink + '" stroke-opacity=".2" stroke-width="1.2"/>';
+    d += '<path d="' + P + '" ' + shade + '/>';
   } else {
     var O = "M48 62L80 52Q100 68 120 52L152 62L188 98L168 126L150 108L150 212L50 212L50 108L32 126L12 98Z";
     d += '<path d="' + O + '" fill="' + c + '"' + st + '/>';
