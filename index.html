@@ -108,6 +108,23 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .rodape{line-height:1.7}
 .rodape a{color:var(--accent)}
+[hidden]{display:none!important}
+a.thumb{text-decoration:none;color:inherit}
+a.add{display:block;text-align:center;text-decoration:none}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.tl{color:inherit;text-decoration:none}
+.tl:hover{text-decoration:underline}
+#detalhe{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 56px}
+.voltar{display:inline-block;margin:20px 0;color:var(--accent);font-weight:700;text-decoration:none}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:760px){.pd{grid-template-columns:1fr}}
+.pd .thumb{border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.pd-info{display:flex;flex-direction:column;gap:10px}
+.pd-info h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.03em}
+.pd-info .price{font-size:1.6rem;margin:2px 0 6px}
+.pd-sec h2{font-size:1.3rem;margin:28px 0 10px}
+.pd-sec ul{margin:0;padding-left:20px}
+.pd-sec li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -116,13 +133,14 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
   <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">Carrinho<span id="count">0</span></button>
 </header>
 
-<section class="hero">
+<section class="hero" id="heroSec">
   <h1>Estilo que fala por você.</h1>
   <p>Peças selecionadas com envio para todo o Brasil. Escolha cor e tamanho, monte o carrinho e finalize pelo WhatsApp.</p>
   <span class="perk">Pedido direto pelo WhatsApp, sem cadastro</span>
 </section>
 
-<main><div class="grid" id="grid"></div></main>
+<main id="vitrine"><div class="grid" id="grid"></div></main>
+<main id="detalhe" hidden></main>
 
 <section class="faq" aria-labelledby="faqT">
   <h2 id="faqT">Perguntas frequentes</h2>
@@ -212,6 +230,27 @@ var PRODUTOS = [
     colunas:["Tam.","Largura (cm)","Comprimento (cm)"],
     medidas:[["P","49","67"],["M","52","71"],["G","55","73"],["GG","57","75"]],
     cuidados:["Separe peças claras e escuras antes da lavagem","Consulte a etiqueta da peça antes de lavar, secar e passar"]
+  },
+  {
+    id:7, nome:"Camiseta Básica – Open Beer – Lisa", preco:69.9, tipo:"tee", forma:"basica",
+    resumo:"100% algodão, com abridor de garrafas na barra.",
+    cores:[{n:"Preto",c:"#26232F"},{n:"Branco",c:"#FFFFFF"},{n:"Azul Marinho",c:"#1B2A4A"},{n:"Verde Militar",c:"#4B5320"},{n:"Bordô",c:"#6D1F2F"},{n:"Marrom",c:"#6B4A36"}],
+    tam:["P","M","G","GG"],
+    descricao:"Camiseta masculina 100% algodão com abridor de garrafas integrado na parte interna da barra. Combina conforto e praticidade para churrascos, festas, encontros com os amigos e o dia a dia.",
+    beneficios:["Tecido 100% algodão, macio e resistente","Abridor de garrafas integrado na barra interna","Modelagem masculina com gola redonda e acabamento reforçado","Produção nacional","Ótima opção de presente"],
+    colunas:["Tam.","Largura (cm)","Comprimento (cm)"],
+    medidas:[["P","49","67"],["M","52","71"],["G","55","75"],["GG","57","77"]]
+  },
+  {
+    id:13, nome:"Boné Trucker Liso – Com Telinha", preco:69.9, tipo:"bone",
+    resumo:"Trucker americano liso, com tela traseira que ventila.",
+    cores:[{n:"Preto",c:"#26232F"},{n:"Branco",c:"#FFFFFF"},{n:"Amarelo",c:"#F2C94C"},{n:"Azul",c:"#2447D6"},{n:"Marrom",c:"#6B4A36"},{n:"Bege",c:"#E3D2B3"}],
+    tam:["Único"],
+    descricao:"Boné trucker americano, liso e sem estampa, com copa alta e tela traseira para ventilar. O fechamento snapback permite ajustar o encaixe do jeito que você preferir.",
+    beneficios:["Modelo trucker americano, liso e sem estampa","SuperCap, 100% poliéster","Tela traseira em poliéster para maior ventilação","Fechamento snapback com regulador plástico","Aba semi-curva","Tamanho único: 58 cm, ajustável até 62 cm"],
+    colunas:["Medida","Valor"],
+    medidas:[["Tamanho aproximado","58 cm (ajusta até 62 cm)"],["Aba","18 cm × 7 cm"],["Largura","17 cm"],["Altura","13 cm"],["Profundidade aproximada","17 cm (do botão superior à base)"]],
+    cuidados:["Prefira a limpeza manual com pano úmido e sabão neutro, sem esfregar com força","Não use alvejantes","Seque naturalmente à sombra, em local ventilado","Evite torcer ou amassar a copa e a aba ao limpar e guardar"]
   }
 ];
 // ============================
@@ -220,6 +259,21 @@ var FORMAS = {
   hoodie:'<path d="M38 8c0 9 5 15 12 15s12-6 12-15l14 7 22 14-8 18-10-4v46H20V43l-10 4-8-18 22-14z" /><path d="M32 68h36l4 16H28z" fill-opacity=".12"/>'
 };
 
+function iconeBreve(tipo){
+  var ink = "#1E1B2E", st = ' fill="#FFFFFF" stroke="' + ink + '" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+  var P = {
+    teeinf:'<path d="M66 90L86 82Q100 94 114 82L134 90L156 114L142 132L134 122L134 190L66 190L66 122L58 132L44 114Z"' + st + '/>',
+    tee:'<path d="M54 62L80 52Q100 68 120 52L146 62L176 94L158 118L146 104L146 210L54 210L54 104L42 118L24 94Z"' + st + '/>',
+    body:'<path d="M72 56L88 50Q100 64 112 50L128 56L156 76L142 96L128 88L126 132Q124 150 114 168L104 190L96 190L86 168Q76 150 74 132L72 88L58 96L44 76Z"' + st + '/>',
+    babylook:'<path d="M60 62L82 52Q100 68 118 52L140 62L170 92L152 114L140 102L136 128Q128 150 138 208L62 208Q72 150 64 128L60 102L48 114L30 92Z"' + st + '/>',
+    regata:'<path d="M72 52L88 52Q100 74 112 52L128 52L134 80Q130 96 132 210L68 210Q70 96 66 80Z"' + st + '/>',
+    sapatilha:'<path d="M30 140Q40 120 70 118L110 96Q124 90 132 104L136 126Q170 130 176 150L178 166L26 166Q22 150 30 140Z"' + st + '/><path d="M26 166L178 166" stroke="' + ink + '" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>',
+    bolsa:'<path d="M70 104Q70 60 100 60Q130 60 130 104" fill="none" stroke="' + ink + '" stroke-opacity=".5" stroke-width="3"/><path d="M48 104H152L162 190H38Z"' + st + '/>',
+    bone:'<path d="M44 140Q44 80 104 80Q164 80 164 140Z"' + st + '/><path d="M40 140L164 140L186 152Q120 172 40 150Z"' + st + '/>',
+    haltere:'<path d="M60 120H140" stroke="' + ink + '" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/><path d="M52 90H64V150H52Z M64 98H74V142H64Z M126 98H136V142H126Z M136 90H148V150H136Z"' + st + '/>'
+  };
+  return '<svg viewBox="0 0 200 240" role="img" aria-label="Ilustração provisória: ' + tipo + '">' + (P[tipo]||P.tee) + '</svg><span class="ilus">Imagem ilustrativa</span>';
+}
 function desenho(p, cor){
   var c = cor.c, ink = "#1E1B2E", id = "sh" + p.id;
   var st = ' stroke="' + ink + '" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"';
@@ -237,6 +291,14 @@ function desenho(p, cor){
     d += '<path d="M83 55C85 34 115 34 117 55C111 65 89 65 83 55Z" fill="#000" fill-opacity=".38"/>';
     d += '<path d="M92 66L90 104M108 66L110 104" fill="none" stroke="' + ink + '" stroke-opacity=".4" stroke-width="2.6" stroke-linecap="round"/>';
     d += '<path d="' + L + ' ' + R + ' ' + T + '" ' + shade + '/>';
+  } else if(p.tipo === "bone"){
+    var Fr = "M36 142Q36 78 104 78Q124 78 138 86L152 142Z", Tl = "M138 86Q160 98 164 142L152 142Z", Ab = "M26 142L164 142Q172 152 186 156Q110 178 30 152Z";
+    d += '<path d="' + Ab + '" fill="' + c + '"' + st + '/><path d="' + Ab + '" fill="#000" fill-opacity=".12"/>';
+    d += '<path d="' + Fr + '" fill="' + c + '"' + st + '/>';
+    d += '<path d="' + Tl + '" fill="' + c + '"' + st + '/><path d="' + Tl + '" fill="url(#dt' + p.id + ')"/>';
+    d += '<circle cx="100" cy="79" r="4" fill="' + c + '"' + st + '/>';
+    d += '<path d="M104 82L108 142" fill="none" stroke="' + ink + '" stroke-opacity=".2" stroke-width="1.2"/>';
+    d += '<path d="' + Fr + '" ' + shade + '/>';
   } else if(/Dryfit/.test(p.nome)){
     var B = "M58 62L82 52Q100 70 118 52L142 62L172 92L154 114L142 100L142 208L58 208L58 100L46 114L28 92Z";
     d += '<path d="' + B + '" fill="' + c + '"' + st + '/>';
@@ -277,22 +339,14 @@ function prod(id){return PRODUTOS.filter(function(x){return x.id===id;})[0];}
 
 function renderGrade(){
   $("grid").innerHTML = PRODUTOS.map(function(p){
+    if(p.emBreve){return '<article class="card"><div class="thumb">'+iconeBreve(p.tipo)+'</div><div class="info"><h3>'+p.nome+'</h3><p class="sub">Em breve na sweg.</p><button class="add" disabled>Em breve</button></div></article>';}
     var ci = corEsc[p.id]||0, cor = p.cores[ci];
     return '<article class="card">'+
-      '<div class="thumb">'+(IMGS[p.id+"-"+cor.n]?'<img src="'+IMGS[p.id+"-"+cor.n]+'" alt="'+p.nome+' na cor '+cor.n+'">':desenho(p,cor)+'<span class="ilus">Imagem ilustrativa</span>')+'</div>'+
-      '<div class="info"><h3>'+p.nome+'</h3><p class="sub">'+p.resumo+'</p>'+
+      '<a class="thumb" href="#produto-'+p.id+'" aria-label="Ver '+p.nome+'">'+(IMGS[p.id+"-"+cor.n]?'<img src="'+IMGS[p.id+"-"+cor.n]+'" alt="'+p.nome+' na cor '+cor.n+'">':desenho(p,cor)+'<span class="ilus">Imagem ilustrativa</span>')+'</a>'+
+      '<div class="info"><h3><a class="tl" href="#produto-'+p.id+'">'+p.nome+'</a></h3><p class="sub">'+p.resumo+'</p>'+
       '<div class="price">'+brl(p.preco)+'</div>'+
-      '<p class="lbl">Cor: '+cor.n+'</p>'+
-      '<div class="opts" role="group" aria-label="Cor">'+p.cores.map(function(k,i){
-        return '<button class="sw" data-id="'+p.id+'" data-c="'+i+'" style="background:'+k.c+'" aria-label="'+k.n+'" aria-pressed="'+(i===ci)+'"></button>';
-      }).join("")+'</div>'+
-      '<p class="lbl">Tamanho</p>'+
-      '<div class="opts" role="group" aria-label="Tamanho">'+p.tam.map(function(t){
-        return '<button class="sz" data-id="'+p.id+'" data-t="'+t+'" aria-pressed="'+(tamEsc[p.id]===t)+'">'+t+'</button>';
-      }).join("")+'</div>'+
-      '<button class="link" data-info="'+p.id+'">Ver detalhes e tabela de medidas</button>'+
-      '<p class="hint" id="hint'+p.id+'"></p>'+
-      '<button class="add" data-add="'+p.id+'">Adicionar ao carrinho</button></div></article>';
+      '<p class="sub">'+p.cores.length+(p.cores.length>1?' cores':' cor')+' · Tamanhos: '+p.tam.join(", ")+'</p>'+
+      '<a class="add" href="#produto-'+p.id+'">Ver produto</a></div></article>';
   }).join("");
 }
 function abrirDetalhes(id){
@@ -330,12 +384,12 @@ function abrir(v){
 }
 document.addEventListener("click",function(e){
   var t = e.target;
-  if(t.dataset.c){corEsc[t.dataset.id]=+t.dataset.c;renderGrade();}
-  else if(t.dataset.t){tamEsc[t.dataset.id]=t.dataset.t;renderGrade();}
+  if(t.dataset.c){corEsc[t.dataset.id]=+t.dataset.c;atualizar();}
+  else if(t.dataset.t){tamEsc[t.dataset.id]=t.dataset.t;atualizar();}
   else if(t.dataset.info){abrirDetalhes(+t.dataset.info);}
   else if(t.dataset.add){
     var id = +t.dataset.add, p = prod(id), tam = tamEsc[id], cor = p.cores[corEsc[id]||0].n;
-    if(!tam){$("hint"+id).textContent="Escolha um tamanho primeiro.";return;}
+    if(!tam){var hh=(!$("detalhe").hidden&&$("hintd"+id))?$("hintd"+id):$("hint"+id);hh.textContent="Escolha um tamanho primeiro.";return;}
     var ex = carrinho.filter(function(i){return i.id===id&&i.tam===tam&&i.cor===cor;})[0];
     if(ex){ex.qtd++;}else{carrinho.push({id:id,nome:p.nome,preco:p.preco,tam:tam,cor:cor,qtd:1});}
     renderCarrinho();abrir(true);
@@ -371,6 +425,41 @@ $("copiar").onclick=function(){
 };
 $("fab").href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Olá! Tenho uma dúvida sobre a loja sweg.");
 renderGrade();renderCarrinho();
+var TITULO = document.title;
+function atualizar(){
+  renderGrade();
+  if(!$("detalhe").hidden){var m=/^#produto-(\d+)$/.exec(location.hash);if(m)renderDetalhe(+m[1]);}
+}
+function renderDetalhe(id){
+  var p = prod(id), ci = corEsc[id]||0, cor = p.cores[ci], img = IMGS[id+"-"+cor.n];
+  var h = '<a class="voltar" href="#loja">← Voltar para a loja</a><div class="pd"><div>' +
+    '<div class="thumb">' + (img ? '<img src="'+img+'" alt="'+p.nome+' na cor '+cor.n+'">' : desenho(p,cor)+'<span class="ilus">Imagem ilustrativa</span>') + '</div></div>' +
+    '<div class="pd-info"><h1>'+p.nome+'</h1><div class="price">'+brl(p.preco)+'</div><p class="sub">'+p.descricao+'</p>' +
+    '<p class="lbl">Cor: '+cor.n+'</p><div class="opts" role="group" aria-label="Cor">' + p.cores.map(function(k,i){
+      return '<button class="sw" data-id="'+p.id+'" data-c="'+i+'" style="background:'+k.c+'" aria-label="'+k.n+'" aria-pressed="'+(i===ci)+'"></button>';
+    }).join("") + '</div><p class="lbl">Tamanho</p><div class="opts" role="group" aria-label="Tamanho">' + p.tam.map(function(t){
+      return '<button class="sz" data-id="'+p.id+'" data-t="'+t+'" aria-pressed="'+(tamEsc[p.id]===t)+'">'+t+'</button>';
+    }).join("") + '</div><p class="hint" id="hintd'+p.id+'"></p><button class="add" data-add="'+p.id+'">Adicionar ao carrinho</button></div></div>' +
+    '<div class="pd-sec"><h2>Benefícios</h2><ul>' + p.beneficios.map(function(b){return '<li>'+b+'</li>';}).join("") + '</ul>' +
+    '<h2>Tabela de medidas</h2><div class="tbl"><table><thead><tr>' + p.colunas.map(function(c){return '<th>'+c+'</th>';}).join("") + '</tr></thead><tbody>' +
+    p.medidas.map(function(m){return '<tr>'+m.map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("") +
+    '</tbody></table></div><p class="note">As medidas são aproximadas e podem variar um pouco. Confira a tabela antes de comprar.</p>' +
+    (p.cuidados ? '<h2>Cuidados</h2><ul>' + p.cuidados.map(function(b){return '<li>'+b+'</li>';}).join("") + '</ul>' : '') + '</div>';
+  $("detalhe").innerHTML = h;
+}
+function rota(){
+  var m = /^#produto-(\d+)$/.exec(location.hash), p = m ? prod(+m[1]) : null;
+  if(p && p.emBreve){p = null;}
+  if(p){
+    $("heroSec").hidden = true; $("vitrine").hidden = true; $("detalhe").hidden = false;
+    renderDetalhe(p.id); document.title = p.nome + " — sweg"; window.scrollTo(0,0);
+  } else {
+    $("heroSec").hidden = false; $("vitrine").hidden = false; $("detalhe").hidden = true;
+    document.title = TITULO;
+  }
+}
+window.addEventListener("hashchange", rota);
+rota();
 </script>
 </body>
 </html>
